@@ -1583,40 +1583,23 @@ def render_pemrosesan_massal():
                 navigasi_ke("visualisasi")
                 st.rerun()
 
-
 def render_pipeline_dan_spesifikasi():
     st.markdown("""
         <style>
-            /* Kontainer pembungkus utama pengganti st.columns */
-            .mv-pipeline-grid {
-                display: grid;
-                grid-template-columns: repeat(5, 1fr); /* Memaksa 5 kolom sejajar penuh di desktop */
-                gap: 1.5rem; /* Memberikan jarak identik baik secara horizontal (desktop) maupun vertikal (mobile) */
-                align-items: stretch; /* KUNCI: Memaksa tinggi semua card mengikuti card tertinggi */
-                margin-top: 2rem;
+            /* Memaksa elemen internal kolom Streamlit untuk merentang penuh */
+            [data-testid="column"] > div > div > div > div > div.mv-card {
+                height: 100%;
             }
             
-            /* Pengaturan struktur dalam card */
             .mv-card {
                 display: flex;
                 flex-direction: column;
                 justify-content: space-between;
                 height: 100%;
-            }
-
-            /* Responsive Breakpoints: Mengubah formasi menjadi tumpukan vertikal pada layar kecil */
-            @media (max-width: 1024px) {
-                .mv-pipeline-grid {
-                    grid-template-columns: repeat(2, 1fr);
-                }
-            }
-            @media (max-width: 768px) {
-                .mv-pipeline-grid {
-                    grid-template-columns: 1fr; /* Tumpukan 1 kolom untuk perangkat Mobile */
-                }
+                min-height: 340px; /* KUNCI: Memaksa semua kartu memiliki tinggi minimal yang sama */
+                margin-bottom: 1.5rem; /* Memberikan jarak antar kartu di layar mobile */
             }
         </style>
-        
         <div class="mv-sec-header">
             <div>
                 <div class="mv-eyebrow">ARSITEKTUR & METODOLOGI</div>
@@ -1626,8 +1609,12 @@ def render_pipeline_dan_spesifikasi():
                 Alur pemrosesan sekuensial dari validasi domain teks hingga pemisahan kelas menggunakan Hyperplane Support Vector Machine.
             </div>
         </div>
+    """, unsafe_allow_html=True)
 
-        <div class="mv-pipeline-grid">
+    p1, p2, p3, p4, p5 = st.columns(5)
+    
+    with p1:
+        st.markdown("""
             <div class="mv-card">
                 <div>
                     <div class="mv-step-tag">01 / VALIDASI KONTEKS</div>
@@ -1636,7 +1623,10 @@ def render_pipeline_dan_spesifikasi():
                 </div>
                 <div class="mv-card-foot"><span>Heuristic Check</span><span>Filter Data</span></div>
             </div>
-            
+        """, unsafe_allow_html=True)
+        
+    with p2:
+        st.markdown("""
             <div class="mv-card">
                 <div>
                     <div class="mv-step-tag">02 / NORMALISASI TEKS</div>
@@ -1645,7 +1635,10 @@ def render_pipeline_dan_spesifikasi():
                 </div>
                 <div class="mv-card-foot"><span>Regex Filter</span><span>Kamus Leksikal</span></div>
             </div>
-            
+        """, unsafe_allow_html=True)
+        
+    with p3:
+        st.markdown("""
             <div class="mv-card">
                 <div>
                     <div class="mv-step-tag">03 / PREPROCESSING</div>
@@ -1654,7 +1647,10 @@ def render_pipeline_dan_spesifikasi():
                 </div>
                 <div class="mv-card-foot"><span>NLTK Corpus</span><span>Sastrawi Stemmer</span></div>
             </div>
-            
+        """, unsafe_allow_html=True)
+        
+    with p4:
+        st.markdown("""
             <div class="mv-card">
                 <div>
                     <div class="mv-step-tag">04 / EKSTRAKSI FITUR</div>
@@ -1663,7 +1659,10 @@ def render_pipeline_dan_spesifikasi():
                 </div>
                 <div class="mv-card-foot"><span>Matriks Vektor</span><span>tfidf_jaki.pkl</span></div>
             </div>
-            
+        """, unsafe_allow_html=True)
+        
+    with p5:
+        st.markdown("""
             <div class="mv-card">
                 <div>
                     <div class="mv-step-tag">05 / KLASIFIKASI</div>
@@ -1672,8 +1671,7 @@ def render_pipeline_dan_spesifikasi():
                 </div>
                 <div class="mv-card-foot"><span>Linear Kernel</span><span>model_svm_jaki.pkl</span></div>
             </div>
-        </div>
-    """, unsafe_allow_html=True)
+        """, unsafe_allow_html=True)
     
     st.write("")
     st.write("---")
