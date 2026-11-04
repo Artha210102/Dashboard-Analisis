@@ -1583,6 +1583,7 @@ def render_pemrosesan_massal():
                 navigasi_ke("visualisasi")
                 st.rerun()
 
+
 def render_pipeline_dan_spesifikasi():
     st.markdown("""
         <style>
@@ -1591,6 +1592,7 @@ def render_pipeline_dan_spesifikasi():
                 display: flex;
                 flex-direction: column;
                 justify-content: space-between;
+                margin-bottom: 1.5rem; /* Memberikan jarak vertikal antar kartu saat ditumpuk di layar HP */
             }
         </style>
         <div class="mv-sec-header">
