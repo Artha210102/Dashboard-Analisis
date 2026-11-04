@@ -1597,7 +1597,7 @@ def render_pipeline_dan_spesifikasi():
                 flex-direction: column;
                 justify-content: space-between;
                 height: 100%;
-                min-height: 340px; 
+                min-height: 300px; 
                 margin-bottom: 1.5rem; 
             }
             
