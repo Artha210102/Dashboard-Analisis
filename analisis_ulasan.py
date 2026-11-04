@@ -1583,9 +1583,16 @@ def render_pemrosesan_massal():
                 navigasi_ke("visualisasi")
                 st.rerun()
 
-
 def render_pipeline_dan_spesifikasi():
     st.markdown("""
+        <style>
+            .mv-card {
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+        </style>
         <div class="mv-sec-header">
             <div>
                 <div class="mv-eyebrow">ARSITEKTUR & METODOLOGI</div>
@@ -1598,28 +1605,31 @@ def render_pipeline_dan_spesifikasi():
     """, unsafe_allow_html=True)
 
     p1, p2, p3, p4, p5 = st.columns(5)
+    
     with p1:
         st.markdown("""
             <div class="mv-card">
                 <div>
                     <div class="mv-step-tag">01 / VALIDASI KONTEKS</div>
                     <div class="mv-card-h3">Input & Domain Guard</div>
-                    <div class="mv-card-p">Pemeriksaan struktur atribut ulasan dan pembobotan kata kunci untuk memastikan kesesuaian topik aplikasi JAKI.</div>
+                    <div class="mv-card-p">Pemeriksaan struktur atribut ulasan dan pembobotan kata kunci (<em>login, error, lambat, bagus</em>) untuk memastikan kesesuaian topik aplikasi JAKI.</div>
                 </div>
                 <div class="mv-card-foot"><span>Heuristic Check</span><span>Filter Data</span></div>
             </div>
         """, unsafe_allow_html=True)
+        
     with p2:
         st.markdown("""
             <div class="mv-card">
                 <div>
                     <div class="mv-step-tag">02 / NORMALISASI TEKS</div>
                     <div class="mv-card-h3">Case Folding & Cleaning</div>
-                    <div class="mv-card-p">Penyeragaman huruf kecil, pembersihan karakter non-alfabet/URL, dan konversi kata tidak baku ke kata standar.</div>
+                    <div class="mv-card-p">Penyeragaman huruf kecil, pembersihan karakter non-alfabet (<em>angka, simbol, url</em>), serta konversi kata tidak baku menjadi kata standar.</div>
                 </div>
                 <div class="mv-card-foot"><span>Regex Filter</span><span>Kamus Leksikal</span></div>
             </div>
         """, unsafe_allow_html=True)
+        
     with p3:
         st.markdown("""
             <div class="mv-card">
@@ -1631,24 +1641,26 @@ def render_pipeline_dan_spesifikasi():
                 <div class="mv-card-foot"><span>NLTK Corpus</span><span>Sastrawi Stemmer</span></div>
             </div>
         """, unsafe_allow_html=True)
+        
     with p4:
         st.markdown("""
             <div class="mv-card">
                 <div>
                     <div class="mv-step-tag">04 / EKSTRAKSI FITUR</div>
                     <div class="mv-card-h3">Pembobotan TF-IDF</div>
-                    <div class="mv-card-p">Transformasi token kata dasar menjadi representasi vektor numerik berdasarkan frekuensi kata dalam dokumen.</div>
+                    <div class="mv-card-p">Transformasi token kata dasar menjadi representasi vektor numerik (<em>term freq, inverse doc freq</em>) berdasarkan bobot frekuensi dokumen.</div>
                 </div>
                 <div class="mv-card-foot"><span>Matriks Vektor</span><span>tfidf_jaki.pkl</span></div>
             </div>
         """, unsafe_allow_html=True)
+        
     with p5:
         st.markdown("""
             <div class="mv-card">
                 <div>
                     <div class="mv-step-tag">05 / KLASIFIKASI</div>
                     <div class="mv-card-h3">Hyperplane SVM</div>
-                    <div class="mv-card-p">Penentuan kelas sentimen Positif atau Negatif berdasarkan posisi vektor terhadap bidang pemisah optimal (<em>margin</em>).</div>
+                    <div class="mv-card-p">Penentuan kelas sentimen Positif atau Negatif berdasarkan posisi vektor terhadap bidang pemisah optimal (<em>margin hyperplane</em>) pada ruang dimensi.</div>
                 </div>
                 <div class="mv-card-foot"><span>Linear Kernel</span><span>model_svm_jaki.pkl</span></div>
             </div>
