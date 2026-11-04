@@ -1583,6 +1583,7 @@ def render_pemrosesan_massal():
                 navigasi_ke("visualisasi")
                 st.rerun()
 
+
 def render_pipeline_dan_spesifikasi():
     st.markdown("""
         <style>
@@ -1596,8 +1597,21 @@ def render_pipeline_dan_spesifikasi():
                 flex-direction: column;
                 justify-content: space-between;
                 height: 100%;
-                min-height: 340px; /* KUNCI: Memaksa semua kartu memiliki tinggi minimal yang sama */
-                margin-bottom: 1.5rem; /* Memberikan jarak antar kartu di layar mobile */
+                min-height: 340px; 
+                margin-bottom: 1.5rem; 
+            }
+            
+            /* Memastikan footer selalu berada dalam satu baris horizontal */
+            .mv-card-foot {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                width: 100%;
+            }
+            
+            /* Mencegah teks turun ke bawah jika ruang sempit */
+            .mv-card-foot span {
+                white-space: nowrap; 
             }
         </style>
         <div class="mv-sec-header">
@@ -1657,7 +1671,7 @@ def render_pipeline_dan_spesifikasi():
                     <div class="mv-card-h3">Pembobotan TF-IDF</div>
                     <div class="mv-card-p">Transformasi token kata dasar menjadi representasi vektor numerik (<em>term freq, inverse doc freq</em>) berdasarkan bobot frekuensi dokumen.</div>
                 </div>
-                <div class="mv-card-foot"><span>Matriks Vektor</span><span>tfidf_jaki.pkl</span></div>
+                <div class="mv-card-foot"><span>Matriks Vektor</span><span>tfidf.pkl</span></div>
             </div>
         """, unsafe_allow_html=True)
         
@@ -1669,7 +1683,7 @@ def render_pipeline_dan_spesifikasi():
                     <div class="mv-card-h3">Hyperplane SVM</div>
                     <div class="mv-card-p">Penentuan kelas sentimen Positif atau Negatif berdasarkan posisi vektor terhadap bidang pemisah optimal (<em>margin hyperplane</em>) pada ruang dimensi.</div>
                 </div>
-                <div class="mv-card-foot"><span>Linear Kernel</span><span>model_svm_jaki.pkl</span></div>
+                <div class="mv-card-foot"><span>Linear Kernel</span><span>model_svm.pkl</span></div>
             </div>
         """, unsafe_allow_html=True)
     
