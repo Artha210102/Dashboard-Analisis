@@ -1633,7 +1633,7 @@ def render_pipeline_dan_spesifikasi():
                 <div>
                     <div class="mv-step-tag">01 / VALIDASI KONTEKS</div>
                     <div class="mv-card-h3">Input & Domain Guard</div>
-                    <div class="mv-card-p">Pemeriksaan struktur atribut ulasan dan pembobotan kata kunci (<em>login, error, lambat, bagus</em>) untuk memastikan kesesuaian topik aplikasi JAKI.</div>
+                    <div class="mv-card-p">Pemeriksaan struktur atribut ulasan dan menghitung bobot kata kunci ekosistem JAKI (<em>jaki, jaklapor, jakrespons, jakpangan, jakpantau, jaksurvei, pemprov dki, kelurahan </em>) untuk memastikan kesesuaian topik aplikasi JAKI.</div>
                 </div>
                 <div class="mv-card-foot"><span>Heuristic Check</span><span>Filter Data</span></div>
             </div>
@@ -1644,7 +1644,7 @@ def render_pipeline_dan_spesifikasi():
             <div class="mv-card">
                 <div>
                     <div class="mv-step-tag">02 / NORMALISASI TEKS</div>
-                    <div class="mv-card-h3">Case Folding & Cleaning</div>
+                    <div class="mv-card-h3">Case Folding & Cleansing</div>
                     <div class="mv-card-p">Penyeragaman huruf kecil, pembersihan karakter non-alfabet (<em>angka, simbol, url</em>), serta konversi kata tidak baku menjadi kata standar.</div>
                 </div>
                 <div class="mv-card-foot"><span>Regex Filter</span><span>Kamus Leksikal</span></div>
