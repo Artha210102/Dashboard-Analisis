@@ -1469,7 +1469,7 @@ def render_pemrosesan_massal():
                         Sistem memverifikasi kesesuaian domain dataset menggunakan pembobotan kata kunci:
                         <ul style="margin-top:8px; padding-left:18px; line-height:1.6;">
                             <li>Mendeteksi kolom teks ulasan (<code>Ulasan</code>, <code>Review</code>, <code>Komentar</code>, atau <code>Text</code>).</li>
-                            <li>Menghitung bobot kata kunci ekosistem JAKI (<em>jaki, jaklapor, jakwifi, pemprov dki, kelurahan</em>) dibanding kata kunci e-commerce/ride-hailing.</li>
+                            <li>Menghitung bobot kata kunci ekosistem JAKI (<em>jaki, jaklapor, jakrespons, jakpangan, jakpantau, jaksurvei, pemprov dki, kelurahan</em>) dibanding kata kunci e-commerce/ride-hailing.</li>
                             <li>Memeriksa kecocokan kosakata dengan matriks <code>tfidf_jaki.pkl</code>.</li>
                         </ul>
                     </div>
@@ -1633,7 +1633,7 @@ def render_pipeline_dan_spesifikasi():
                 <div>
                     <div class="mv-step-tag">01 / VALIDASI KONTEKS</div>
                     <div class="mv-card-h3">Input & Domain Guard</div>
-                    <div class="mv-card-p">Pemeriksaan struktur atribut ulasan dan menghitung bobot kata kunci ekosistem JAKI (<em>jaki, jaklapor, jakrespons, jakpangan, jakpantau, jaksurvei, pemprov dki, kelurahan </em>) untuk memastikan kesesuaian topik aplikasi JAKI.</div>
+                    <div class="mv-card-p">Pemeriksaan struktur atribut ulasan dan menghitung bobot kata kunci ekosistem JAKI (<em>jaki, jaklapor, jakrespons, jakpangan, jakpantau, jaksurvei, pemprov dki, kelurahan</em>) untuk memastikan kesesuaian topik aplikasi JAKI.</div>
                 </div>
                 <div class="mv-card-foot"><span>Heuristic Check</span><span>Filter Data</span></div>
             </div>
