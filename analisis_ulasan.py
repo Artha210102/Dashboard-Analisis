@@ -1728,7 +1728,7 @@ def render_pipeline_dan_spesifikasi():
                 <div>
                     <div class="mv-step-tag">03 / INFERENSI CEPAT</div>
                     <div class="mv-card-h3">Klasifikasi & Visualisasi Terpadu</div>
-                    <div class="mv-card-p">Mendukung pengujian kalimat tunggal secara <em>real-time</em> maupun pemrosesan ribuan baris CSV lengkap dengan Peta Panas dan Word Cloud.</div>
+                    <div class="mv-card-p">Mendukung pengujian kalimat tunggal secara langsung maupun kumpulan baris data CSV atau XLSX secara massal lengkap dengan Pie Chart, Bar Chart, Scatter Plot, Heatmap, dan Word Cloud.</div>
                 </div>
                 <div class="mv-card-foot"><span>Analitik Visual</span><span style="color:#1D4ED8; font-weight:700;">Plotly & WordCloud</span></div>
             </div>
